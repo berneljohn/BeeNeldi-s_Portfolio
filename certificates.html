@@ -1,0 +1,1810 @@
+<!doctype html>
+<!--
+  ╔════════════════════════════════════════════════════════════════════════╗
+  ║  BEE NELDI PORTFOLIO — CERTIFICATES.HTML (CREDENTIALS ARCHIVE)         ║
+  ║                                                                        ║
+  ║  HOW TO CUSTOMIZE THIS FILE:                                           ║
+  ║  • Press Ctrl+F and search "EDIT HERE" to replace placeholder titles,  ║
+  ║    issuing organizations, dates, and scan image paths                  ║
+  ║    (e.g., certificates/cert-01.jpg).                                   ║
+  ║  • To add more certificates, scroll to the bottom of the cards grid    ║
+  ║    to find the commented copy-paste CARD TEMPLATE BLOCK.               ║
+  ║  • Place your real certificate scans (JPG, PNG, or WebP) inside a      ║
+  ║    "certificates/" folder sitting next to this HTML file.              ║
+  ║                                                                        ║
+  ║  PAGE TECHNICAL NOTES:                                                 ║
+  ║  • Shares light/dark mode preference with index.html via               ║
+  ║    localStorage key "theme" (default: light concrete).                 ║
+  ║  • No external JS dependencies required for filtering, reveals, or     ║
+  ║    the click-to-enlarge lightbox modal.                                ║
+  ║  • Missing scan images automatically display a clean architectural     ║
+  ║    placeholder frame until real files are added.                       ║
+  ╚════════════════════════════════════════════════════════════════════════╝
+-->
+<html lang="en" class="scroll-smooth">
+  <head>
+    <!-- ═════════════ BASIC META ═════════════ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- EDIT HERE: Update browser tab title and description if needed -->
+    <title>
+      Certificates &amp; Credentials | Bee Neldi — Structural Engineering &amp;
+      Architecture
+    </title>
+    <meta
+      name="description"
+      content="Credentials archive featuring licenses, training seminars, and project recognitions for Bee Neldi in structural engineering and architecture."
+    />
+    <meta
+      name="keywords"
+      content="Bee Neldi, Certificates, Credentials, Licenses, Structural Engineering, Architecture, Training, Awards"
+    />
+    <meta name="author" content="Bee Neldi" />
+    <meta name="robots" content="index, follow" />
+    <!-- EDIT HERE: Replace with live URL once deployed -->
+    <link rel="canonical" href="https://your-domain.com/certificates.html" />
+    <meta name="theme-color" content="#2C3E50" />
+
+    <!-- ═════════════ FAVICON ═════════════ -->
+    <!-- EDIT HERE: Place icon at pictures/main/logotop.png -->
+    <link rel="icon" href="pictures/main/logotop.png" />
+    <link rel="apple-touch-icon" href="pictures/main/logotop.png" />
+
+    <!-- ═════════════ GOOGLE FONTS ═════════════ -->
+    <!-- Matches index.html typography: Space Grotesk + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ═════════════ TAILWIND CSS & DESIGN TOKENS ═════════════ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Space Grotesk"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            colors: {
+              concrete: "#F2F4F6",
+              "concrete-deep": "#E4E8EC",
+              steel: "#2C3E50",
+              "steel-dark": "#151D26",
+              "steel-light": "#486581",
+              accent: "#B46927",
+              "accent-dark": "#8E501A",
+              "accent-light": "#D49251",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- ═════════════ EARLY THEME & MOTION GUARDS ═════════════ -->
+    <!-- Prevents flash of light mode when dark theme is saved on index.html -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("js-anim");
+      }
+    </script>
+
+    <!-- ═════════════ CERTIFICATE PLACEHOLDER HELPER ═════════════ -->
+    <!-- Displays a crisp 4:3 drafting-frame placeholder ONLY when a scan file is missing.
+         Once the real image is saved at the listed path (e.g., certificates/cert-01.jpg),
+         the real scan loads automatically in both the card and lightbox modal. -->
+    <script>
+      function useCertPlaceholder(img, pathLabel, codeLabel) {
+        img.onerror = null;
+        const safePath = String(pathLabel || "certificates/cert.jpg").replace(
+          /[<>&'"]/g,
+          "",
+        );
+        const safeCode = String(codeLabel || "CERT").replace(/[<>&'"]/g, "");
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'>
+          <defs>
+            <pattern id='minor' width='20' height='20' patternUnits='userSpaceOnUse'>
+              <path d='M 20 0 L 0 0 0 20' fill='none' stroke='#CBD2D9' stroke-width='0.6'/>
+            </pattern>
+            <pattern id='major' width='100' height='100' patternUnits='userSpaceOnUse'>
+              <rect width='100' height='100' fill='url(#minor)'/>
+              <path d='M 100 0 L 0 0 0 100' fill='none' stroke='#9AA5B1' stroke-width='1'/>
+            </pattern>
+          </defs>
+          <rect width='800' height='600' fill='#ECEFF2'/>
+          <rect width='800' height='600' fill='url(#major)' opacity='0.5'/>
+          <rect x='36' y='32' width='728' height='536' fill='#F7F8FA' stroke='#2C3E50' stroke-width='1.5'/>
+          <rect x='48' y='44' width='704' height='512' fill='none' stroke='#9AA5B1' stroke-width='1' stroke-dasharray='5 5'/>
+          <path d='M 36 68 L 36 32 L 72 32 M 728 32 L 764 32 L 764 68 M 36 532 L 36 568 L 72 568 M 728 568 L 764 568 L 764 532' fill='none' stroke='#B46927' stroke-width='3'/>
+          <text x='400' y='118' text-anchor='middle' font-family='monospace' font-size='12' font-weight='600' fill='#B46927' letter-spacing='3'>CERTIFICATE SCAN // ${safeCode}</text>
+          <line x1='240' y1='138' x2='560' y2='138' stroke='#CBD2D9' stroke-width='1'/>
+          <rect x='220' y='176' width='360' height='16' fill='#D9E0E6' rx='1'/>
+          <rect x='275' y='210' width='250' height='10' fill='#E4E8EC' rx='1'/>
+          <rect x='170' y='254' width='460' height='8' fill='#E4E8EC' rx='1'/>
+          <rect x='205' y='276' width='390' height='8' fill='#E4E8EC' rx='1'/>
+          <rect x='190' y='330' width='420' height='66' fill='#ECEFF2' stroke='#2C3E50' stroke-width='1.2'/>
+          <text x='400' y='358' text-anchor='middle' font-family='monospace' font-size='12' font-weight='600' fill='#B46927' letter-spacing='2'>SCAN PLACEHOLDER</text>
+          <text x='400' y='380' text-anchor='middle' font-family='monospace' font-size='13' font-weight='500' fill='#2C3E50'>${safePath}</text>
+          <line x1='120' y1='478' x2='280' y2='478' stroke='#9AA5B1' stroke-width='1.2'/>
+          <line x1='520' y1='478' x2='680' y2='478' stroke='#9AA5B1' stroke-width='1.2'/>
+          <circle cx='400' cy='468' r='26' fill='none' stroke='#B46927' stroke-width='1.5' stroke-dasharray='4 3'/>
+          <circle cx='400' cy='468' r='16' fill='none' stroke='#2C3E50' stroke-width='1.2' opacity='0.6'/>
+          <text x='200' y='498' text-anchor='middle' font-family='monospace' font-size='10' fill='#64748B' letter-spacing='1.5'>ISSUING BODY</text>
+          <text x='600' y='498' text-anchor='middle' font-family='monospace' font-size='10' fill='#64748B' letter-spacing='1.5'>AUTHORIZED SIGN</text>
+        </svg>`;
+        img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+    </script>
+
+    <!-- ═════════════ CUSTOM STYLES ═════════════ -->
+    <style>
+      /* ═════════════ MOTION TOKENS ═════════════ */
+      :root {
+        --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* ═════════════ GLOBAL RESET & BASE ═════════════ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      body {
+        background-color: #f4f5f7;
+        color: #1a232e;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      .dark body {
+        background-color: #0e141b;
+        color: #e6ebf0;
+      }
+
+      :focus-visible {
+        outline: 2px solid #b46927;
+        outline-offset: 2px;
+      }
+
+      /* ═════════════ BLUEPRINT GRID BACKGROUND ═════════════ */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(44, 62, 80, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(44, 62, 80, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to right,
+            rgba(44, 62, 80, 0.08) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(44, 62, 80, 0.08) 1px,
+            transparent 1px
+          );
+        background-size:
+          24px 24px,
+          24px 24px,
+          120px 120px,
+          120px 120px;
+      }
+
+      .dark body::before {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to right,
+            rgba(148, 163, 184, 0.09) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(148, 163, 184, 0.09) 1px,
+            transparent 1px
+          );
+      }
+
+      /* ═════════════ READING PROGRESS BAR ═════════════ */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #2c3e50 0%, #b46927 100%);
+        z-index: 100;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+        transition: transform 0.1s var(--ease-arch);
+      }
+
+      .dark .progress-bar {
+        background: linear-gradient(90deg, #486581 0%, #d49251 100%);
+      }
+
+      /* ═════════════ CAD CORNER TICKS ═════════════ */
+      .cad-frame {
+        position: relative;
+      }
+
+      .cad-frame::before,
+      .cad-frame::after {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        pointer-events: none;
+        z-index: 20;
+        transform: scale(0.5455);
+        transition: transform 0.32s var(--ease-arch);
+      }
+
+      .cad-frame::before {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid #b46927;
+        border-left: 2px solid #b46927;
+        transform-origin: top left;
+      }
+
+      .cad-frame::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid #b46927;
+        border-right: 2px solid #b46927;
+        transform-origin: bottom right;
+      }
+
+      .cad-frame:hover::before,
+      .cad-frame:hover::after {
+        transform: scale(1);
+      }
+
+      /* ═════════════ HERO INITIAL LOAD ENTRANCE ═════════════ */
+      @keyframes arch-hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-enter {
+        animation: arch-hero-enter 0.65s var(--ease-arch) both;
+      }
+
+      .hero-d1 {
+        animation-delay: 0.08s;
+      }
+      .hero-d2 {
+        animation-delay: 0.16s;
+      }
+      .hero-d3 {
+        animation-delay: 0.24s;
+      }
+
+      /* ═════════════ SCROLL REVEAL ANIMATION ═════════════ */
+      html.js-anim .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        will-change: opacity, transform;
+        transition:
+          opacity 0.6s var(--ease-arch),
+          transform 0.6s var(--ease-arch);
+      }
+
+      html.js-anim .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+        will-change: auto;
+      }
+
+      /* Scoped stagger delays apply before reveal completes so hover stays instant */
+      html.js-anim .reveal:not(.visible).d1 {
+        transition-delay: 0.06s;
+      }
+      html.js-anim .reveal:not(.visible).d2 {
+        transition-delay: 0.12s;
+      }
+      html.js-anim .reveal:not(.visible).d3 {
+        transition-delay: 0.18s;
+      }
+
+      /* ═════════════ FILTER RE-ENTRY ANIMATION ═════════════ */
+      @keyframes cert-filter-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cert-card.is-entering {
+        animation: cert-filter-in 0.34s var(--ease-arch) both;
+      }
+
+      /* ═════════════ NAVIGATION HAIRLINE UNDERLINE ═════════════ */
+      .nav-link {
+        position: relative;
+        padding-bottom: 3px;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background: #b46927;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s var(--ease-arch);
+      }
+
+      .nav-link:hover::after,
+      .nav-link:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      /* ═════════════ BUTTON SHEEN ═════════════ */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        transition:
+          background-color 0.3s var(--ease-arch),
+          border-color 0.3s var(--ease-arch),
+          color 0.3s var(--ease-arch),
+          transform 0.25s var(--ease-arch);
+      }
+
+      .btn-primary::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 60%;
+        background: linear-gradient(
+          115deg,
+          transparent,
+          rgba(255, 255, 255, 0.22),
+          transparent
+        );
+        transform: translateX(-160%) skewX(-20deg);
+        transition: transform 0.6s var(--ease-arch);
+        pointer-events: none;
+      }
+
+      .btn-primary:hover::after {
+        transform: translateX(260%) skewX(-20deg);
+      }
+
+      .btn-primary:active {
+        transform: translateY(1px);
+      }
+
+      /* ═════════════ CERTIFICATE CARD & SCAN FRAME ═════════════ */
+      .cert-card {
+        transition:
+          transform 0.32s var(--ease-arch),
+          border-color 0.3s var(--ease-arch),
+          box-shadow 0.32s var(--ease-arch);
+      }
+
+      .cert-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 0 0 1px rgba(180, 105, 39, 0.35),
+          0 16px 32px -16px rgba(21, 29, 38, 0.24);
+      }
+
+      .dark .cert-card:hover {
+        box-shadow:
+          0 0 0 1px rgba(212, 146, 81, 0.45),
+          0 18px 34px -16px rgba(0, 0, 0, 0.55);
+      }
+
+      .cert-preview {
+        position: relative;
+        overflow: hidden;
+        background: #eceff2;
+      }
+
+      .dark .cert-preview {
+        background: #1b2530;
+      }
+
+      .cert-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        transition: transform 0.55s var(--ease-arch);
+      }
+
+      .cert-card:hover .cert-preview img {
+        transform: scale(1.035);
+      }
+
+      .cert-zoom-hint {
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.28s var(--ease-arch),
+          transform 0.28s var(--ease-arch);
+      }
+
+      .cert-card:hover .cert-zoom-hint,
+      .cert-trigger:focus-visible .cert-zoom-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ═════════════ FILTER BUTTONS ═════════════ */
+      .filter-btn {
+        transition:
+          background-color 0.25s var(--ease-arch),
+          border-color 0.25s var(--ease-arch),
+          color 0.25s var(--ease-arch),
+          transform 0.2s var(--ease-arch);
+      }
+
+      .filter-btn.is-active {
+        background-color: #2c3e50;
+        border-color: #2c3e50;
+        color: #ffffff;
+      }
+
+      .dark .filter-btn.is-active {
+        background-color: #b46927;
+        border-color: #b46927;
+        color: #ffffff;
+      }
+
+      /* ═════════════ HEADER SCROLLED STATE ═════════════ */
+      #siteHeader.is-scrolled {
+        background-color: rgba(244, 245, 247, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-color: #cbd5e1;
+        box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+      }
+
+      .dark #siteHeader.is-scrolled {
+        background-color: rgba(14, 20, 27, 0.95);
+        border-bottom-color: #1e293b;
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+      }
+
+      /* ═════════════ LIGHTBOX MODAL ═════════════ */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 28px;
+        background: rgba(14, 20, 27, 0.92);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.28s var(--ease-arch),
+          visibility 0.28s var(--ease-arch);
+      }
+
+      .lightbox.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .lightbox-frame {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 94vw;
+        transform: scale(0.96);
+        opacity: 0;
+        transition:
+          transform 0.32s var(--ease-arch),
+          opacity 0.28s var(--ease-arch);
+      }
+
+      .lightbox.active .lightbox-frame {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .lightbox-image {
+        display: block;
+        max-width: 92vw;
+        max-height: 72vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        background: #eceff2;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        border-radius: 2px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        border-radius: 2px;
+        background: rgba(21, 29, 38, 0.85);
+        color: #ffffff;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 2;
+        transition:
+          background-color 0.25s var(--ease-arch),
+          border-color 0.25s var(--ease-arch);
+      }
+
+      .lightbox-close:hover {
+        background: #b46927;
+        border-color: #b46927;
+      }
+
+      @media (max-width: 600px) {
+        .lightbox {
+          padding: 16px;
+        }
+        .lightbox-image {
+          max-width: 94vw;
+          max-height: 66vh;
+        }
+        .lightbox-close {
+          top: 12px;
+          right: 12px;
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      /* ═════════════ SCROLLBAR ═════════════ */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #2c3e50;
+        border-radius: 0;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #b46927;
+      }
+
+      .dark ::-webkit-scrollbar-thumb {
+        background: #486581;
+      }
+
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #d49251;
+      }
+
+      /* ═════════════ REDUCED MOTION SUPPORT ═════════════ */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0ms !important;
+        }
+
+        .hero-enter,
+        .cert-card.is-entering {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+
+        html.js-anim .reveal,
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          will-change: auto !important;
+        }
+
+        .cert-card:hover,
+        .cert-card:hover .cert-preview img,
+        .cad-frame:hover::before,
+        .cad-frame:hover::after,
+        .lightbox-frame {
+          transform: none !important;
+        }
+
+        .btn-primary::after {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-concrete dark:bg-[#0E141B] text-[#1A232E] dark:text-[#E6EBF0] font-body antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col"
+  >
+    <!-- ═════════════ READING PROGRESS BAR ═════════════ -->
+    <div
+      id="progressBar"
+      class="progress-bar"
+      role="progressbar"
+      aria-valuenow="0"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Reading progress"
+    ></div>
+
+    <!-- ═════════════ MINIMAL HEADER ═════════════ -->
+    <header
+      id="siteHeader"
+      class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
+        aria-label="Certificates navigation"
+      >
+        <!-- EDIT HERE: Brand wordmark -->
+        <a
+          href="index.html"
+          class="font-display font-bold text-base sm:text-lg md:text-xl tracking-[0.06em] uppercase flex items-center gap-2.5 group shrink-0"
+        >
+          <span
+            class="w-7 h-7 border border-steel dark:border-slate-400 flex items-center justify-center font-mono text-[11px] font-semibold text-steel dark:text-white group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-[2px]"
+            aria-hidden="true"
+            >BN</span
+          >
+          <span>
+            <span class="text-steel dark:text-white">BEE </span
+            ><span class="text-accent dark:text-accent-light">NELDI</span>
+          </span>
+        </a>
+
+        <!-- Header Actions: Back to Portfolio + Theme Toggle -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <a
+            href="index.html"
+            class="nav-link group inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.1em] text-steel dark:text-slate-200 hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap"
+          >
+            <svg
+              class="w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-0.5 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16l-4-4m0 0l4-4m-4 4h18"
+              />
+            </svg>
+            Back to Portfolio
+          </a>
+
+          <button
+            id="themeToggle"
+            type="button"
+            class="w-9 h-9 flex items-center justify-center rounded-[2px] border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-200 hover:border-accent hover:text-accent dark:hover:border-accent-light dark:hover:text-accent-light bg-white/70 dark:bg-slate-900/70 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0"
+            aria-label="Switch to dark mode"
+          >
+            <!-- Moon icon (shown in light mode) -->
+            <svg
+              id="iconMoon"
+              class="w-4 h-4 dark:hidden"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+              />
+            </svg>
+            <!-- Sun icon (shown in dark mode) -->
+            <svg
+              id="iconSun"
+              class="w-4 h-4 hidden dark:block"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ═════════════ MAIN CONTENT ═════════════ -->
+    <main class="relative z-10 flex-1">
+      <!-- ═════════════ PAGE TITLE & FILTER BAR ═════════════ -->
+      <section class="pt-32 sm:pt-36 pb-10 relative">
+        <div class="max-w-6xl mx-auto px-6">
+          <!-- EDIT HERE: Eyebrow, page title, and short intro line -->
+          <p
+            class="hero-enter font-mono text-xs font-medium tracking-[0.2em] uppercase text-accent dark:text-accent-light mb-3 flex items-center gap-2.5"
+          >
+            <span
+              class="inline-block w-6 h-[2px] bg-accent dark:bg-accent-light"
+              aria-hidden="true"
+            ></span>
+            Archive // Credentials
+          </p>
+
+          <h1
+            class="hero-enter hero-d1 font-display font-bold text-4xl sm:text-5xl md:text-6xl text-steel dark:text-white leading-tight mb-4 tracking-tight"
+          >
+            Certificates &amp; Credentials
+          </h1>
+
+          <p
+            class="hero-enter hero-d2 text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mb-9"
+          >
+            A curated archive of professional licenses, continuing training
+            seminars, and project recognitions supporting structural engineering
+            and architectural practice. Select any entry to inspect the full
+            scan.
+          </p>
+
+          <!-- Category Filter Controls -->
+          <div
+            class="hero-enter hero-d3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-300/90 dark:border-slate-800"
+          >
+            <!-- EDIT HERE: To add a new category filter, duplicate a button with matching data-filter value -->
+            <div
+              class="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter certificates by category"
+            >
+              <button
+                type="button"
+                class="filter-btn is-active font-mono text-xs uppercase tracking-[0.1em] px-4 py-2 rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141C25] text-slate-600 dark:text-slate-300 hover:border-accent hover:text-accent dark:hover:border-accent-light dark:hover:text-accent-light"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All <span id="allCount" class="opacity-80"></span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn font-mono text-xs uppercase tracking-[0.1em] px-4 py-2 rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141C25] text-slate-600 dark:text-slate-300 hover:border-accent hover:text-accent dark:hover:border-accent-light dark:hover:text-accent-light"
+                data-filter="licenses"
+                aria-pressed="false"
+              >
+                Licenses
+              </button>
+              <button
+                type="button"
+                class="filter-btn font-mono text-xs uppercase tracking-[0.1em] px-4 py-2 rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141C25] text-slate-600 dark:text-slate-300 hover:border-accent hover:text-accent dark:hover:border-accent-light dark:hover:text-accent-light"
+                data-filter="training"
+                aria-pressed="false"
+              >
+                Training &amp; Seminars
+              </button>
+              <button
+                type="button"
+                class="filter-btn font-mono text-xs uppercase tracking-[0.1em] px-4 py-2 rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141C25] text-slate-600 dark:text-slate-300 hover:border-accent hover:text-accent dark:hover:border-accent-light dark:hover:text-accent-light"
+                data-filter="awards"
+                aria-pressed="false"
+              >
+                Projects / Awards
+              </button>
+            </div>
+
+            <p
+              id="recordCounter"
+              class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400"
+              aria-live="polite"
+            >
+              Showing 6 of 6 records
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════ CERTIFICATES GRID ═════════════ -->
+      <section class="pb-24" aria-label="Certificate records">
+        <div class="max-w-6xl mx-auto px-6">
+          <div
+            id="certificatesGrid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- ═════════════ CERTIFICATE CARD 01 (LICENSE) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d1 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="licenses"
+              data-code="CERT-01"
+            >
+              <!-- Preview Frame (click to enlarge in lightbox) -->
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-01"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-01.jpg -->
+                <img
+                  src="certificates/cert-01.jpg"
+                  alt="Certificate scan placeholder for CERT-01"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-01.jpg',
+                      'CERT-01',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-01
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <!-- Card Details -->
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-accent/10 text-accent dark:text-accent-light border-accent/40"
+                  >
+                    License
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [License / Registration Title]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ═════════════ CERTIFICATE CARD 02 (LICENSE) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d2 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="licenses"
+              data-code="CERT-02"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-02"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-02.jpg -->
+                <img
+                  src="certificates/cert-02.jpg"
+                  alt="Certificate scan placeholder for CERT-02"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-02.jpg',
+                      'CERT-02',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-02
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-accent/10 text-accent dark:text-accent-light border-accent/40"
+                  >
+                    License
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Professional Accreditation Title]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ═════════════ CERTIFICATE CARD 03 (TRAINING & SEMINARS) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d3 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="training"
+              data-code="CERT-03"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-03"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-03.jpg -->
+                <img
+                  src="certificates/cert-03.jpg"
+                  alt="Certificate scan placeholder for CERT-03"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-03.jpg',
+                      'CERT-03',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-03
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-concrete dark:bg-slate-800 text-steel dark:text-slate-300 border-slate-300 dark:border-slate-700"
+                  >
+                    Training &amp; Seminar
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Technical Training / Seminar Title]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ═════════════ CERTIFICATE CARD 04 (TRAINING & SEMINARS) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d1 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="training"
+              data-code="CERT-04"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-04"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-04.jpg -->
+                <img
+                  src="certificates/cert-04.jpg"
+                  alt="Certificate scan placeholder for CERT-04"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-04.jpg',
+                      'CERT-04',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-04
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-concrete dark:bg-slate-800 text-steel dark:text-slate-300 border-slate-300 dark:border-slate-700"
+                  >
+                    Training &amp; Seminar
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Workshop / Course Title]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ═════════════ CERTIFICATE CARD 05 (PROJECTS / AWARDS) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d2 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="awards"
+              data-code="CERT-05"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-05"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-05.jpg -->
+                <img
+                  src="certificates/cert-05.jpg"
+                  alt="Certificate scan placeholder for CERT-05"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-05.jpg',
+                      'CERT-05',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-05
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-concrete dark:bg-slate-800 text-steel dark:text-slate-300 border-slate-300 dark:border-slate-700"
+                  >
+                    Project / Award
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Project Recognition / Award Title]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ═════════════ CERTIFICATE CARD 06 (PROJECTS / AWARDS) ═════════════ -->
+            <article
+              class="cert-card cad-frame reveal d3 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="awards"
+              data-code="CERT-06"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-06"
+              >
+                <!-- EDIT HERE: Certificate image path, e.g., certificates/cert-06.jpg -->
+                <img
+                  src="certificates/cert-06.jpg"
+                  alt="Certificate scan placeholder for CERT-06"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-06.jpg',
+                      'CERT-06',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-06
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <!-- EDIT HERE: Category badge label -->
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-concrete dark:bg-slate-800 text-steel dark:text-slate-300 border-slate-300 dark:border-slate-700"
+                  >
+                    Project / Award
+                  </span>
+                  <!-- EDIT HERE: Date or year issued -->
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <!-- EDIT HERE: Certificate title -->
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Certificate of Appreciation / Completion]
+                </h2>
+
+                <!-- EDIT HERE: Issuing organization -->
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!--
+              ╔══════════════════════════════════════════════════════════════╗
+              ║  CARD TEMPLATE BLOCK — COPY & PASTE TO ADD MORE CERTIFICATES ║
+              ╠══════════════════════════════════════════════════════════════╣
+              ║  1. Copy the <article>...</article> block below and paste it ║
+              ║     just before this comment (still inside #certificatesGrid)║
+              ║  2. Set data-category to: "licenses", "training", or "awards"║
+              ║  3. Update data-code, image src, alt text, title, issuer,    ║
+              ║     and date/year. Counts update automatically!              ║
+              ╚══════════════════════════════════════════════════════════════╝
+
+            <article
+              class="cert-card cad-frame reveal d1 group h-full flex flex-col rounded-[2px] overflow-hidden bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700/80 hover:border-accent"
+              data-category="licenses"
+              data-code="CERT-07"
+            >
+              <button
+                type="button"
+                class="cert-trigger relative block w-full aspect-[4/3] cert-preview border-b border-slate-200 dark:border-slate-800 p-0 cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+                aria-label="Enlarge certificate scan CERT-07"
+              >
+                <img
+                  src="certificates/cert-07.jpg"
+                  alt="Certificate scan description"
+                  loading="lazy"
+                  onerror="
+                    useCertPlaceholder(
+                      this,
+                      'certificates/cert-07.jpg',
+                      'CERT-07',
+                    )
+                  "
+                />
+                <span
+                  class="absolute top-3 left-3 bg-[#F4F5F7]/92 dark:bg-[#0E141B]/92 border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-steel dark:text-slate-300 rounded-[2px]"
+                >
+                  CERT-07
+                </span>
+                <span
+                  class="cert-zoom-hint absolute bottom-3 right-3 bg-steel-dark/90 text-white border border-slate-600/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] rounded-[2px]"
+                  aria-hidden="true"
+                >
+                  View Scan &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-[2px] border bg-concrete dark:bg-slate-800 text-steel dark:text-slate-300 border-slate-300 dark:border-slate-700"
+                  >
+                    Category Label
+                  </span>
+                  <span
+                    class="cert-date font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    [Month Year]
+                  </span>
+                </div>
+
+                <h2
+                  class="cert-title font-display font-bold text-lg text-steel dark:text-white leading-snug mb-2 group-hover:text-accent dark:group-hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] tracking-tight"
+                >
+                  [Certificate Title]
+                </h2>
+
+                <p
+                  class="cert-issuer text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                >
+                  [Issuing Organization]
+                </p>
+
+                <div
+                  class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                >
+                  <button
+                    type="button"
+                    class="cert-trigger nav-link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] font-medium text-steel dark:text-white hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                  >
+                    Inspect scan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+            -->
+          </div>
+
+          <!-- Empty State (shown only if a category has 0 matching cards) -->
+          <div
+            id="emptyState"
+            hidden
+            class="text-center py-20 border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-[#141C25]/50 rounded-[2px]"
+          >
+            <p
+              class="font-mono text-xs uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400"
+            >
+              No certificates listed under this category yet.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═════════════ COMPACT FOOTER ═════════════ -->
+    <footer
+      class="relative z-10 border-t border-slate-300 dark:border-slate-800 bg-[#F4F5F7] dark:bg-[#0E141B]"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <!-- EDIT HERE: Copyright name (year updates automatically) -->
+        <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+          &copy; <span id="year"></span> Bee Neldi. All rights reserved.
+        </p>
+
+        <!-- EDIT HERE: Contact details (keep synced with index.html and script.js) -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+        >
+          <a
+            href="mailto:neld@gmail.com"
+            class="hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            neld@gmail.com
+          </a>
+          <span class="text-slate-300 dark:text-slate-700" aria-hidden="true"
+            >&middot;</span
+          >
+          <a
+            href="tel:123456789"
+            class="hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            123456789
+          </a>
+          <span class="text-slate-300 dark:text-slate-700" aria-hidden="true"
+            >&middot;</span
+          >
+          <a
+            href="index.html#contact"
+            class="nav-link uppercase tracking-[0.1em] text-steel dark:text-slate-300 hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            Contact Form &rarr;
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═════════════ LIGHTBOX MODAL ═════════════ -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+    >
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close certificate viewer"
+      >
+        &times;
+      </button>
+
+      <div class="lightbox-frame" id="lightboxFrame">
+        <img class="lightbox-image" id="lightboxImage" src="" alt="" />
+        <div
+          class="text-center max-w-2xl px-4 py-3 bg-[#151D26]/90 border border-slate-700/80 rounded-[2px]"
+        >
+          <p
+            id="lightboxMetaTop"
+            class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent-light mb-1"
+          ></p>
+          <p
+            id="lightboxTitle"
+            class="font-display font-semibold text-base sm:text-lg text-white leading-snug"
+          ></p>
+          <p
+            id="lightboxIssuer"
+            class="font-body text-xs sm:text-sm text-slate-300 mt-1"
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════════════ PAGE SCRIPT ═════════════ -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const motionQuery = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+
+        /* ── Footer Year ── */
+        const yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        /* ── Theme Toggle (synced with index.html localStorage "theme") ── */
+        const themeToggle = document.getElementById("themeToggle");
+        const syncThemeLabel = () => {
+          if (!themeToggle) return;
+          const isDark = document.documentElement.classList.contains("dark");
+          themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode",
+          );
+        };
+        syncThemeLabel();
+
+        if (themeToggle) {
+          themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.classList.toggle("dark");
+            try {
+              localStorage.setItem("theme", isDark ? "dark" : "light");
+            } catch (e) {}
+            syncThemeLabel();
+          });
+        }
+
+        /* ── Header Scroll State & Reading Progress Bar ── */
+        const header = document.getElementById("siteHeader");
+        const progressBar = document.getElementById("progressBar");
+        let ticking = false;
+
+        const updateScrollUI = () => {
+          const y = window.scrollY;
+          if (header) header.classList.toggle("is-scrolled", y > 20);
+          if (progressBar) {
+            const docHeight =
+              document.documentElement.scrollHeight - window.innerHeight;
+            const pct =
+              docHeight > 0
+                ? Math.min(100, Math.max(0, (y / docHeight) * 100))
+                : 0;
+            progressBar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+            progressBar.setAttribute("aria-valuenow", String(Math.round(pct)));
+          }
+          ticking = false;
+        };
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(updateScrollUI);
+          },
+          { passive: true },
+        );
+        updateScrollUI();
+
+        /* ── IntersectionObserver Reveals ── */
+        const revealEls = document.querySelectorAll(".reveal");
+        const revealAllNow = () => {
+          revealEls.forEach((el) => el.classList.add("visible"));
+        };
+
+        if (motionQuery.matches || !("IntersectionObserver" in window)) {
+          revealAllNow();
+        } else {
+          if (motionQuery.addEventListener) {
+            motionQuery.addEventListener("change", (ev) => {
+              if (ev.matches) revealAllNow();
+            });
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.01, rootMargin: "0px 0px -12px 0px" },
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.98) {
+              el.classList.add("visible");
+            } else {
+              observer.observe(el);
+            }
+          });
+        }
+
+        /* ── Category Filtering & Auto-Counts ── */
+        const filterButtons = Array.from(
+          document.querySelectorAll(".filter-btn"),
+        );
+        const cards = Array.from(
+          document.querySelectorAll("#certificatesGrid .cert-card"),
+        );
+        const allCountEl = document.getElementById("allCount");
+        const recordCounter = document.getElementById("recordCounter");
+        const emptyState = document.getElementById("emptyState");
+
+        const totalCards = cards.length;
+        if (allCountEl) allCountEl.textContent = `(${totalCards})`;
+
+        const applyFilter = (category) => {
+          let visibleCount = 0;
+
+          filterButtons.forEach((btn) => {
+            const active = btn.dataset.filter === category;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+
+          cards.forEach((card) => {
+            const matches =
+              category === "all" || card.dataset.category === category;
+            if (matches) {
+              card.hidden = false;
+              card.classList.add("visible");
+              card.classList.remove("is-entering");
+              if (!motionQuery.matches) {
+                void card.offsetWidth;
+                card.classList.add("is-entering");
+              }
+              visibleCount += 1;
+            } else {
+              card.hidden = true;
+              card.classList.remove("is-entering");
+            }
+          });
+
+          if (recordCounter) {
+            recordCounter.textContent = `Showing ${visibleCount} of ${totalCards} record${totalCards === 1 ? "" : "s"}`;
+          }
+          if (emptyState) emptyState.hidden = visibleCount > 0;
+        };
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyFilter(btn.dataset.filter || "all");
+          });
+        });
+
+        applyFilter("all");
+
+        /* ── Click-to-Enlarge Lightbox Modal ── */
+        const lightbox = document.getElementById("lightbox");
+        const lightboxFrame = document.getElementById("lightboxFrame");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxMetaTop = document.getElementById("lightboxMetaTop");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+        const lightboxIssuer = document.getElementById("lightboxIssuer");
+        const closeButton = document.getElementById("lightboxClose");
+
+        if (lightbox && lightboxImage && closeButton) {
+          let lastTrigger = null;
+
+          const openLightbox = (card, triggerEl) => {
+            const img = card.querySelector("img");
+            if (!img) return;
+            lastTrigger = triggerEl || null;
+
+            const code = card.dataset.code || "CERT";
+            const titleText =
+              card.querySelector(".cert-title")?.textContent.trim() ||
+              "Certificate";
+            const issuerText =
+              card.querySelector(".cert-issuer")?.textContent.trim() || "";
+            const dateText =
+              card.querySelector(".cert-date")?.textContent.trim() || "";
+
+            lightboxImage.src = img.currentSrc || img.src;
+            lightboxImage.alt = img.alt || titleText;
+
+            if (lightboxMetaTop) {
+              lightboxMetaTop.textContent = dateText
+                ? `${code} // ${dateText}`
+                : code;
+            }
+            if (lightboxTitle) lightboxTitle.textContent = titleText;
+            if (lightboxIssuer) lightboxIssuer.textContent = issuerText;
+
+            lightbox.classList.add("active");
+            lightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeButton.focus();
+          };
+
+          const closeLightbox = () => {
+            lightbox.classList.remove("active");
+            lightbox.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            lightboxImage.removeAttribute("src");
+            if (lastTrigger && typeof lastTrigger.focus === "function") {
+              lastTrigger.focus();
+            }
+          };
+
+          document.querySelectorAll(".cert-trigger").forEach((trigger) => {
+            trigger.addEventListener("click", (event) => {
+              const card = event.currentTarget.closest(".cert-card");
+              if (!card) return;
+              openLightbox(card, event.currentTarget);
+            });
+          });
+
+          closeButton.addEventListener("click", closeLightbox);
+
+          // Close when clicking outside the certificate scan & caption box
+          lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox || event.target === lightboxFrame) {
+              closeLightbox();
+            }
+          });
+
+          // Close on Escape key
+          document.addEventListener("keydown", (event) => {
+            if (
+              event.key === "Escape" &&
+              lightbox.classList.contains("active")
+            ) {
+              closeLightbox();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
