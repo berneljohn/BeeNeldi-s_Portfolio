@@ -1,0 +1,1652 @@
+<!doctype html>
+<!--
+  ╔════════════════════════════════════════════════════════════════════════╗
+  ║  BEE NELDI PORTFOLIO — PROJECT1.HTML (CASE STUDY TEMPLATE)             ║
+  ║                                                                        ║
+  ║  USE AS A TEMPLATE: Duplicate this file as project2.html,              ║
+  ║  project3.html, and project4.html for additional case studies!         ║
+  ║                                                                        ║
+  ║  HOW TO EDIT:                                                          ║
+  ║  • Press Ctrl+F and search "EDIT HERE" to update title, metadata,      ║
+  ║    images, captions, reflections, and "More projects" cards.           ║
+  ║                                                                        ║
+  ║  PAGE TECHNICAL NOTES:                                                 ║
+  ║  • Mobile menu Alpine variable here is: mobileMenu (NOT mm)            ║
+  ║  • Footer year span ID here is: year (NOT yr)                          ║
+  ║  • DO NOT REMOVE #lightbox HTML or <script src="script.js">            ║
+  ╚════════════════════════════════════════════════════════════════════════╝
+-->
+<html
+  lang="en"
+  x-data="{dark: localStorage.getItem('theme')==='dark', scrolled:false, mobileMenu:false, progress:0}"
+  :class="{'dark':dark}"
+  x-init="
+    $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      requestAnimationFrame(() => {
+        scrolled = window.scrollY > 20;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        progress = dh > 0 ? Math.min(100, Math.max(0, (window.scrollY / dh) * 100)) : 0;
+        ticking = false;
+      });
+      ticking = true;
+    }, { passive: true });
+  "
+  class="scroll-smooth"
+>
+  <head>
+    <!-- ═════════════ BASIC META ═════════════ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- EDIT HERE: Update <title>, description, and canonical URL when duplicating for new projects -->
+    <title>[Bridge Project Title] | Bee Neldi Case Study</title>
+    <meta
+      name="description"
+      content="Case study template for Bee Neldi's structural engineering and architectural project documentation."
+    />
+    <meta
+      name="keywords"
+      content="Bee Neldi, Structural Engineering, Architecture, Bridge Project, Case Study"
+    />
+    <meta name="author" content="Bee Neldi" />
+    <meta name="robots" content="index, follow" />
+    <!-- EDIT HERE: Update canonical URL once hosted -->
+    <link rel="canonical" href="https://your-domain.com/project1.html" />
+    <meta name="theme-color" content="#2C3E50" />
+
+    <!-- ═════════════ FAVICON ═════════════ -->
+    <link rel="icon" href="pictures/main/logotop.png" />
+    <link rel="apple-touch-icon" href="pictures/main/logotop.png" />
+
+    <!-- ═════════════ GOOGLE FONTS ═════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ═════════════ LIBRARIES ═════════════ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <!-- ═════════════ BLUEPRINT PLACEHOLDER HELPER ═════════════ -->
+    <script>
+      function useBlueprintPlaceholder(img, label) {
+        img.onerror = null;
+        const safeLabel = String(label || "ADD IMAGE FILE").replace(
+          /[<>&'"]/g,
+          "",
+        );
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='680' viewBox='0 0 1200 680'>
+          <defs>
+            <pattern id='minor' width='24' height='24' patternUnits='userSpaceOnUse'>
+              <path d='M 24 0 L 0 0 0 24' fill='none' stroke='#CBD2D9' stroke-width='0.7'/>
+            </pattern>
+            <pattern id='major' width='120' height='120' patternUnits='userSpaceOnUse'>
+              <rect width='120' height='120' fill='url(#minor)'/>
+              <path d='M 120 0 L 0 0 0 120' fill='none' stroke='#9AA5B1' stroke-width='1.1'/>
+            </pattern>
+          </defs>
+          <rect width='1200' height='680' fill='#ECEFF2'/>
+          <rect width='1200' height='680' fill='url(#major)' opacity='0.55'/>
+          <rect x='28' y='28' width='1144' height='624' fill='none' stroke='#2C3E50' stroke-width='1.5' stroke-dasharray='6 6' opacity='0.45'/>
+          <path d='M 48 72 L 48 48 L 72 48 M 1128 48 L 1152 48 L 1152 72 M 48 608 L 48 632 L 72 632 M 1128 632 L 1152 632 L 1152 608' fill='none' stroke='#B46927' stroke-width='3'/>
+          <rect x='380' y='296' width='440' height='88' fill='#F4F6F8' stroke='#2C3E50' stroke-width='1.5'/>
+          <text x='600' y='332' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='#B46927' letter-spacing='2'>DRAWING / PHOTO PLACEHOLDER</text>
+          <text x='600' y='360' text-anchor='middle' font-family='monospace' font-size='16' font-weight='500' fill='#2C3E50'>${safeLabel}</text>
+        </svg>`;
+        img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+    </script>
+
+    <!-- ═════════════ TAILWIND CONFIG ═════════════ -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Space Grotesk"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            colors: {
+              concrete: "#F2F4F6",
+              "concrete-deep": "#E4E8EC",
+              steel: "#2C3E50",
+              "steel-dark": "#151D26",
+              "steel-light": "#486581",
+              accent: "#B46927",
+              "accent-dark": "#8E501A",
+              "accent-light": "#D49251",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- ═════════════ PROGRESSIVE MOTION GUARD ═════════════ -->
+    <script>
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("js-anim");
+      }
+    </script>
+
+    <style>
+      /* ═════════════ MOTION TOKENS ═════════════ */
+      :root {
+        --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* ═════════════ GLOBAL RESET & BASE ═════════════ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      body {
+        background: #f4f5f7;
+        color: #1a232e;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      .dark body {
+        background: #0e141b;
+        color: #e6ebf0;
+      }
+
+      :focus-visible {
+        outline: 2px solid #b46927;
+        outline-offset: 2px;
+      }
+
+      /* ═════════════ BLUEPRINT GRID BACKGROUND ═════════════ */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(44, 62, 80, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(44, 62, 80, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to right,
+            rgba(44, 62, 80, 0.08) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(44, 62, 80, 0.08) 1px,
+            transparent 1px
+          );
+        background-size:
+          24px 24px,
+          24px 24px,
+          120px 120px,
+          120px 120px;
+      }
+
+      .dark body::before {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to right,
+            rgba(148, 163, 184, 0.09) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(148, 163, 184, 0.09) 1px,
+            transparent 1px
+          );
+      }
+
+      /* ═════════════ CUSTOM SCROLLBAR ═════════════ */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #2c3e50;
+        border-radius: 0;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #b46927;
+      }
+
+      /* ═════════════ NAVIGATION ═════════════ */
+      .nav-link {
+        position: relative;
+        padding-bottom: 3px;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background: #b46927;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s var(--ease-arch);
+      }
+
+      .nav-link:hover::after,
+      .nav-link:focus-visible::after,
+      .nav-link.active::after {
+        transform: scaleX(1);
+      }
+
+      /* ═════════════ PRIMARY BUTTON SHEEN ═════════════ */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        transition:
+          background-color 0.3s var(--ease-arch),
+          border-color 0.3s var(--ease-arch),
+          color 0.3s var(--ease-arch),
+          transform 0.25s var(--ease-arch);
+      }
+
+      .btn-primary::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 60%;
+        background: linear-gradient(
+          115deg,
+          transparent,
+          rgba(255, 255, 255, 0.22),
+          transparent
+        );
+        transform: translateX(-160%) skewX(-20deg);
+        transition: transform 0.6s var(--ease-arch);
+        pointer-events: none;
+      }
+
+      .btn-primary:hover::after {
+        transform: translateX(260%) skewX(-20deg);
+      }
+
+      /* ═════════════ CAD CORNER TICKS ═════════════ */
+      .cad-frame {
+        position: relative;
+      }
+
+      .cad-frame::before,
+      .cad-frame::after {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        pointer-events: none;
+        z-index: 20;
+        transform: scale(0.5455);
+        transition: transform 0.32s var(--ease-arch);
+      }
+
+      .cad-frame::before {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid #b46927;
+        border-left: 2px solid #b46927;
+        transform-origin: top left;
+      }
+
+      .cad-frame::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid #b46927;
+        border-right: 2px solid #b46927;
+        transform-origin: bottom right;
+      }
+
+      .cad-frame:hover::before,
+      .cad-frame:hover::after {
+        transform: scale(1);
+      }
+
+      /* ═════════════ ALPINE.JS ═════════════ */
+      [x-cloak] {
+        display: none !important;
+      }
+
+      /* ═════════════ PHOTO FRAME ═════════════ */
+      .photo-frame {
+        position: relative;
+        overflow: hidden;
+        background: #e4e8ec;
+        border: 1px solid #cbd2d9;
+      }
+
+      .dark .photo-frame {
+        background: #1b2530;
+        border-color: #334155;
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s var(--ease-arch);
+      }
+
+      .photo-frame:hover img {
+        transform: scale(1.035);
+      }
+
+      .card-h:hover .photo-frame img {
+        transform: scale(1.045);
+      }
+
+      /* ═════════════ READING PROGRESS BAR ═════════════ */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #2c3e50 0%, #b46927 100%);
+        z-index: 100;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+        transition: transform 0.1s var(--ease-arch);
+      }
+
+      .dark .progress-bar {
+        background: linear-gradient(90deg, #486581 0%, #d49251 100%);
+      }
+
+      /* ═════════════ HERO INITIAL LOAD ENTRANCE ═════════════ */
+      @keyframes arch-hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-enter {
+        animation: arch-hero-enter 0.65s var(--ease-arch) both;
+      }
+
+      .hero-d1 {
+        animation-delay: 0.08s;
+      }
+      .hero-d2 {
+        animation-delay: 0.16s;
+      }
+      .hero-d3 {
+        animation-delay: 0.24s;
+      }
+
+      /* ═════════════ REVEAL ANIMATION ═════════════ */
+      html.js-anim .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        will-change: opacity, transform;
+        transition:
+          opacity 0.6s var(--ease-arch),
+          transform 0.6s var(--ease-arch);
+      }
+
+      html.js-anim .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+        will-change: auto;
+      }
+
+      /* Staggered delays scoped before reveal completes so hover stays instant */
+      html.js-anim .reveal:not(.visible).d1 {
+        transition-delay: 0.08s;
+      }
+      html.js-anim .reveal:not(.visible).d2 {
+        transition-delay: 0.16s;
+      }
+      html.js-anim .reveal:not(.visible).d3 {
+        transition-delay: 0.24s;
+      }
+      html.js-anim .reveal:not(.visible).d4 {
+        transition-delay: 0.32s;
+      }
+
+      /* ═════════════ CASE STUDY PROSE ═════════════ */
+      .prose-cs h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 2.5rem 0 1rem;
+        line-height: 1.25;
+        color: #2c3e50;
+      }
+
+      .dark .prose-cs h2 {
+        color: #f8fafc;
+      }
+
+      .prose-cs h3 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 2rem 0 0.6rem;
+        line-height: 1.3;
+        color: #b46927;
+      }
+
+      .prose-cs p {
+        margin: 0 0 1.4rem;
+        line-height: 1.8;
+        color: #475569;
+      }
+
+      .dark .prose-cs p {
+        color: #cbd5e1;
+      }
+
+      .prose-cs ul {
+        margin: 0 0 1.4rem 1.5rem;
+        list-style: square;
+      }
+
+      .prose-cs li {
+        margin-bottom: 0.45rem;
+        line-height: 1.7;
+        color: #475569;
+      }
+
+      .dark .prose-cs li {
+        color: #cbd5e1;
+      }
+
+      .prose-cs blockquote {
+        border-left: 3px solid #b46927;
+        padding: 0.85rem 1.25rem;
+        margin: 0 0 1.8rem;
+        background: #eceff2;
+        border-radius: 0 2px 2px 0;
+      }
+
+      .dark .prose-cs blockquote {
+        background: #17212b;
+      }
+
+      .prose-cs blockquote p {
+        color: #334155;
+        font-style: italic;
+        margin: 0;
+      }
+
+      .dark .prose-cs blockquote p {
+        color: #cbd5e1;
+      }
+
+      .prose-cs hr {
+        border: none;
+        border-top: 1px solid #cbd2d9;
+        margin: 2.5rem 0;
+      }
+
+      .dark .prose-cs hr {
+        border-top-color: #334155;
+      }
+
+      .prose-cs a {
+        color: #b46927;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ═════════════ IMAGE CAPTION ═════════════ */
+      .img-caption {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: #64748b;
+        text-align: center;
+        margin-top: 0.6rem;
+      }
+
+      .dark .img-caption {
+        color: #94a3b8;
+      }
+
+      /* ═════════════ CARD HOVER ═════════════ */
+      .card-h {
+        transition:
+          transform 0.32s var(--ease-arch),
+          border-color 0.3s var(--ease-arch),
+          box-shadow 0.32s var(--ease-arch);
+      }
+
+      .card-h:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 0 0 1px rgba(180, 105, 39, 0.35),
+          0 16px 32px -16px rgba(21, 29, 38, 0.22);
+      }
+
+      /* ═════════════ IMAGE LIGHTBOX (CLICK TO ZOOM) ═════════════ */
+      .image-trigger {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        cursor: zoom-in;
+      }
+
+      .image-trigger img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 28px;
+        background: rgba(14, 20, 27, 0.92);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.3s var(--ease-arch),
+          visibility 0.3s var(--ease-arch);
+      }
+
+      .lightbox.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .lightbox-image {
+        display: block;
+        max-width: 94vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 2px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        transform: scale(0.96);
+        transition: transform 0.32s var(--ease-arch);
+      }
+
+      .lightbox.active .lightbox-image {
+        transform: scale(1);
+      }
+
+      .lightbox-caption {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        color: #cbd5e1;
+        text-align: center;
+        max-width: 80ch;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        background: rgba(21, 29, 38, 0.8);
+        color: white;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 2;
+        transition:
+          background-color 0.3s var(--ease-arch),
+          border-color 0.3s var(--ease-arch);
+      }
+
+      .lightbox-close:hover {
+        background: #b46927;
+        border-color: #b46927;
+      }
+
+      @media (max-width: 600px) {
+        .lightbox {
+          padding: 16px;
+        }
+        .lightbox-image {
+          max-width: 96vw;
+          max-height: 78vh;
+        }
+        .lightbox-close {
+          top: 12px;
+          right: 12px;
+        }
+      }
+
+      /* ═════════════ REDUCED MOTION ═════════════ */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0ms !important;
+        }
+        .hero-enter {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        html.js-anim .reveal,
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          will-change: auto !important;
+        }
+        .photo-frame:hover img,
+        .card-h:hover,
+        .card-h:hover .photo-frame img,
+        .cad-frame:hover::before,
+        .cad-frame:hover::after,
+        .lightbox-image {
+          transform: none !important;
+        }
+        .btn-primary::after {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <!-- ═════════════ BODY ═════════════ -->
+  <body
+    class="bg-concrete dark:bg-[#0E141B] text-[#1A232E] dark:text-[#E6EBF0] font-body antialiased selection:bg-accent selection:text-white"
+  >
+    <!-- ═════════════ READING PROGRESS BAR ═════════════ -->
+    <div
+      class="progress-bar"
+      :style="`transform:scaleX(${(progress / 100).toFixed(4)})`"
+      role="progressbar"
+      :aria-valuenow="Math.round(progress)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Reading progress"
+    ></div>
+
+    <!-- ═════════════ HEADER / NAVIGATION ═════════════ -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border-b"
+      :class="scrolled ? 'bg-[#F4F5F7]/95 dark:bg-[#0E141B]/95 backdrop-blur-md border-slate-300 dark:border-slate-800 shadow-sm shadow-slate-900/5' : 'bg-transparent border-transparent'"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
+        aria-label="Main navigation"
+      >
+        <!-- EDIT HERE: Brand wordmark -->
+        <a
+          href="index.html"
+          class="font-display font-bold text-lg md:text-xl tracking-[0.06em] uppercase z-10 flex items-center gap-2.5 group"
+        >
+          <span
+            class="w-7 h-7 border border-steel dark:border-slate-400 flex items-center justify-center font-mono text-[11px] font-semibold text-steel dark:text-white group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-[2px]"
+            aria-hidden="true"
+            >BN</span
+          >
+          <span>
+            <span class="text-steel dark:text-white">BEE </span
+            ><span class="text-accent dark:text-accent-light">NELDI</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul
+          class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-[0.12em]"
+          role="list"
+        >
+          <li>
+            <a
+              href="index.html#services"
+              class="nav-link text-slate-600 dark:text-slate-400 hover:text-steel dark:hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a
+              href="allprojects.html"
+              class="nav-link active text-steel dark:text-white font-semibold"
+              >Work</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#about"
+              class="nav-link text-slate-600 dark:text-slate-400 hover:text-steel dark:hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#reviews"
+              class="nav-link text-slate-600 dark:text-slate-400 hover:text-steel dark:hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Reviews</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#contact"
+              class="nav-link text-slate-600 dark:text-slate-400 hover:text-steel dark:hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <button
+            @click="dark=!dark"
+            class="w-9 h-9 flex items-center justify-center rounded-[2px] border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-200 hover:border-accent hover:text-accent bg-white/70 dark:bg-slate-900/70 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+          >
+            <svg
+              x-show="!dark"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+              />
+            </svg>
+            <svg
+              x-show="dark"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+              />
+            </svg>
+          </button>
+
+          <a
+            href="index.html#contact"
+            class="hidden md:inline-flex items-center gap-2 btn-primary bg-steel dark:bg-accent text-white font-mono text-xs uppercase tracking-[0.1em] font-medium px-4 py-2.5 rounded-[2px] hover:bg-accent dark:hover:bg-accent-dark transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            Get in Touch &rarr;
+          </a>
+
+          <!-- Mobile Toggle (NOTE: Uses "mobileMenu" here) -->
+          <button
+            @click="mobileMenu=!mobileMenu"
+            class="md:hidden w-9 h-9 flex items-center justify-center rounded-[2px] border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-200 bg-white/70 dark:bg-slate-900/70"
+            :aria-expanded="mobileMenu"
+            aria-label="Toggle menu"
+          >
+            <svg
+              x-show="!mobileMenu"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <svg
+              x-show="mobileMenu"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div
+        x-show="mobileMenu"
+        x-cloak
+        x-transition:enter="transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] duration-300"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        class="md:hidden bg-[#F4F5F7] dark:bg-[#0E141B] border-t border-slate-300 dark:border-slate-800"
+      >
+        <ul
+          class="flex flex-col px-6 py-4 gap-4 font-mono text-xs uppercase tracking-[0.12em]"
+          role="list"
+        >
+          <li>
+            <a
+              href="index.html#services"
+              @click="mobileMenu=false"
+              class="block text-slate-700 dark:text-slate-300 hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a
+              href="allprojects.html"
+              @click="mobileMenu=false"
+              class="block text-accent dark:text-accent-light font-semibold"
+              >Work</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#about"
+              @click="mobileMenu=false"
+              class="block text-slate-700 dark:text-slate-300 hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#reviews"
+              @click="mobileMenu=false"
+              class="block text-slate-700 dark:text-slate-300 hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Reviews</a
+            >
+          </li>
+          <li>
+            <a
+              href="index.html#contact"
+              @click="mobileMenu=false"
+              class="block text-slate-700 dark:text-slate-300 hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+      <article>
+        <!-- ═════════════ CASE STUDY HEADER ═════════════ -->
+        <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+          <a
+            href="allprojects.html"
+            class="hero-enter inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400 hover:text-accent dark:hover:text-accent-light transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] mb-8"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16l-4-4m0 0l4-4m-4 4h18"
+              />
+            </svg>
+            Back to all projects
+          </a>
+
+          <!-- EDIT HERE: Discipline tag, project code, and completion year -->
+          <div
+            class="hero-enter hero-d1 flex flex-wrap items-center gap-3 mb-6"
+          >
+            <span
+              class="font-mono text-[11px] uppercase tracking-[0.1em] bg-white dark:bg-[#141C25] border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-300 px-3 py-1 rounded-[2px]"
+            >
+              Bridges
+            </span>
+            <span
+              class="font-mono text-[11px] uppercase tracking-[0.1em] text-accent dark:text-accent-light"
+            >
+              PRJ-01
+            </span>
+            <span
+              class="font-mono text-[11px] text-slate-500 dark:text-slate-400"
+            >
+              YEAR: —
+            </span>
+          </div>
+
+          <!-- EDIT HERE: Real project title -->
+          <h1
+            class="hero-enter hero-d1 font-display font-bold text-4xl md:text-5xl lg:text-6xl text-steel dark:text-white leading-tight mb-6 tracking-tight"
+          >
+            [Bridge Project Title — Edit Here]
+          </h1>
+
+          <!-- EDIT HERE: Short project overview paragraph -->
+          <p
+            class="hero-enter hero-d2 text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed mb-10 max-w-2xl"
+          >
+            Replace this summary with a clear overview of the project's site,
+            structural goals, design constraints, and delivered outcome. Click
+            any drawing or photograph below to inspect it at full size.
+          </p>
+
+          <!-- EDIT HERE: 4-Column Project Specifications Grid -->
+          <div
+            class="hero-enter hero-d3 grid grid-cols-2 md:grid-cols-4 gap-6 py-7 border-t border-b border-slate-300 dark:border-slate-700"
+          >
+            <div>
+              <p
+                class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-[0.14em] mb-1.5"
+              >
+                Location
+              </p>
+              <p class="font-medium text-steel dark:text-white text-sm">
+                [City / Region]
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-[0.14em] mb-1.5"
+              >
+                Role / Scope
+              </p>
+              <p class="font-medium text-steel dark:text-white text-sm">
+                [Structural Design / Review]
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-[0.14em] mb-1.5"
+              >
+                Primary Materials
+              </p>
+              <p class="font-medium text-steel dark:text-white text-sm">
+                [e.g., Reinforced Concrete &amp; Steel]
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-[0.14em] mb-1.5"
+              >
+                Scale / Span
+              </p>
+              <p
+                class="font-mono font-medium text-steel dark:text-white text-sm"
+              >
+                [e.g., XX m / X Levels]
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <!--
+          ══════════════════════════════════════════════════════════════════
+          EDIT HERE — DRAWING & PHOTO GALLERY (10 SLOTS + LIGHTBOX):
+          • Replace image files inside pictures/project1/ (1.png to 10.png).
+          • Update each alt="...", data-alt="...", and <p class="img-caption">.
+          • Click any image to open the full-screen lightbox viewer.
+          ══════════════════════════════════════════════════════════════════
+        -->
+
+        <!-- Image 1 — Hero Elevation / Cover Photo -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="cad-frame photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 1"
+              data-alt="SHEET 01 // Project Overview / Main Elevation (Replace caption)"
+            >
+              <img
+                src="pictures/project1/1.png"
+                alt="Project main elevation placeholder"
+                loading="eager"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/1.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 01 // PROJECT OVERVIEW &amp; MAIN ELEVATION (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Images 3 & 2 — Side-by-Side Comparison (Before / After or Plan / Section) -->
+        <div class="max-w-4xl mx-auto px-6 mb-10 reveal d1">
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <div class="photo-frame w-full rounded-[2px]">
+                <button
+                  class="image-trigger"
+                  type="button"
+                  aria-label="Expand image 3"
+                  data-alt="SHEET 02A // Existing Site Condition / Structural Concept"
+                >
+                  <img
+                    src="pictures/project1/3.png"
+                    alt="Existing site or structural concept placeholder"
+                    loading="lazy"
+                    onerror="
+                      useBlueprintPlaceholder(this, 'pictures/project1/3.png')
+                    "
+                  />
+                </button>
+              </div>
+              <p class="img-caption">SHEET 02A // SITE CONDITION OR CONCEPT</p>
+            </div>
+
+            <div>
+              <div class="photo-frame w-full rounded-[2px]">
+                <button
+                  class="image-trigger"
+                  type="button"
+                  aria-label="Expand image 2"
+                  data-alt="SHEET 02B // Proposed Layout / Completed Structure"
+                >
+                  <img
+                    src="pictures/project1/2.png"
+                    alt="Proposed layout or completed structure placeholder"
+                    loading="lazy"
+                    onerror="
+                      useBlueprintPlaceholder(this, 'pictures/project1/2.png')
+                    "
+                  />
+                </button>
+              </div>
+              <p class="img-caption">SHEET 02B // PROPOSED OR COMPLETED VIEW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 4"
+              data-alt="SHEET 03 // General Arrangement / Floor Plan"
+            >
+              <img
+                src="pictures/project1/4.png"
+                alt="General arrangement plan placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/4.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 03 // GENERAL ARRANGEMENT OR FRAMING PLAN (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 5"
+              data-alt="SHEET 04 // Foundation & Substructure Details"
+            >
+              <img
+                src="pictures/project1/5.png"
+                alt="Foundation and substructure detail placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/5.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 04 // FOUNDATION &amp; SUBSTRUCTURE DETAILS (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 6 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 6"
+              data-alt="SHEET 05 // Structural Section / Connection Detail"
+            >
+              <img
+                src="pictures/project1/6.png"
+                alt="Structural section placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/6.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 05 // CROSS-SECTION OR CONNECTION DETAIL (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 7 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 7"
+              data-alt="SHEET 06 // Reinforcement & Material Specification"
+            >
+              <img
+                src="pictures/project1/7.png"
+                alt="Reinforcement detail placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/7.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 06 // MATERIAL OR REINFORCEMENT CALLOUT (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 8 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 8"
+              data-alt="SHEET 07 // Construction Progress Photo"
+            >
+              <img
+                src="pictures/project1/8.png"
+                alt="Construction progress placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/8.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 07 // CONSTRUCTION PHASE PHOTOGRAPH (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 9 -->
+        <div class="max-w-4xl mx-auto px-6 mb-6 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 9"
+              data-alt="SHEET 08 // On-Site Inspection & Coordination"
+            >
+              <img
+                src="pictures/project1/9.png"
+                alt="Site inspection placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/9.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 08 // ON-SITE COORDINATION &amp; CHECKS (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- Image 10 -->
+        <div class="max-w-4xl mx-auto px-6 mb-10 reveal d1">
+          <div class="photo-frame w-full rounded-[2px]">
+            <button
+              class="image-trigger"
+              type="button"
+              aria-label="Expand image 10"
+              data-alt="SHEET 09 // Completed Structure Final View"
+            >
+              <img
+                src="pictures/project1/10.png"
+                alt="Completed structure placeholder"
+                loading="lazy"
+                onerror="
+                  useBlueprintPlaceholder(this, 'pictures/project1/10.png')
+                "
+              />
+            </button>
+          </div>
+          <p class="img-caption">
+            SHEET 09 // COMPLETED STRUCTURE FINAL VIEW (EDIT CAPTION)
+          </p>
+        </div>
+
+        <!-- ═════════════ ENGINEERING NOTES / REFLECTIONS ═════════════ -->
+        <!-- EDIT HERE: Add real engineering challenges, key decisions, and lessons learned -->
+        <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs reveal d1">
+          <h2>Technical Notes &amp; Reflections</h2>
+
+          <p>
+            Use this section to describe the real structural or architectural
+            considerations behind the project—such as soil or foundation
+            conditions, material availability, construction sequencing, or
+            coordination between design teams and contractors.
+          </p>
+
+          <blockquote>
+            <p>
+              "[Optional short project takeaway or quote from the client or
+              project lead — edit or delete if not needed.]"
+            </p>
+          </blockquote>
+
+          <ul>
+            <li>
+              <strong>Primary Objective:</strong> [State core structural or
+              functional goal]
+            </li>
+            <li>
+              <strong>Key Constraint:</strong> [e.g., site access, existing
+              framing, budget, or span requirement]
+            </li>
+            <li>
+              <strong>Outcome:</strong> [Describe verified finished result]
+            </li>
+          </ul>
+
+          <hr />
+
+          <p>
+            <em
+              >Have a similar project in mind?
+              <a href="index.html#contact">Send an inquiry</a> to discuss scope,
+              drawings, or site review.</em
+            >
+          </p>
+        </div>
+      </article>
+
+      <!-- ═════════════ MORE PROJECTS ═════════════ -->
+      <!-- EDIT HERE: Update titles, categories, and links once project2.html, project3.html, and project4.html exist -->
+      <section
+        class="bg-[#ECEFF2]/80 dark:bg-[#131B24]/75 border-t border-b border-slate-300/80 dark:border-slate-800/80 py-16"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-center justify-between mb-8">
+            <h2
+              class="font-display font-bold text-2xl text-steel dark:text-white tracking-tight"
+            >
+              More Projects
+            </h2>
+            <a
+              href="allprojects.html"
+              class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-accent dark:text-accent-light nav-link hidden md:block"
+              >View all &rarr;</a
+            >
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- More Project Card 1 (High-Rise) -->
+            <article
+              class="reveal d1 card-h group bg-white dark:bg-[#141C25] rounded-[2px] overflow-hidden border border-slate-300 dark:border-slate-700 hover:border-accent"
+            >
+              <a
+                href="project2.html"
+                class="block photo-frame w-full h-44 border-b border-slate-200 dark:border-slate-800"
+              >
+                <img
+                  src="pictures/project2/1.png"
+                  alt="High-rise project preview placeholder"
+                  loading="lazy"
+                  onerror="
+                    useBlueprintPlaceholder(this, 'pictures/project2/1.png')
+                  "
+                />
+              </a>
+              <div class="p-5">
+                <div class="flex gap-2 mb-2">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] bg-concrete dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-300 px-2 py-0.5 rounded-[2px]"
+                  >
+                    High-Rise
+                  </span>
+                </div>
+                <a href="project2.html">
+                  <h3
+                    class="font-display font-bold text-base text-steel dark:text-white mb-2 group-hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    [High-Rise Project Title]
+                  </h3>
+                </a>
+                <a
+                  href="project2.html"
+                  class="font-mono text-xs uppercase tracking-[0.08em] font-medium text-accent dark:text-accent-light nav-link"
+                >
+                  View project &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- More Project Card 2 (Residential) -->
+            <article
+              class="reveal d2 card-h group bg-white dark:bg-[#141C25] rounded-[2px] overflow-hidden border border-slate-300 dark:border-slate-700 hover:border-accent"
+            >
+              <a
+                href="project3.html"
+                class="block photo-frame w-full h-44 border-b border-slate-200 dark:border-slate-800"
+              >
+                <img
+                  src="pictures/project3/1.png"
+                  alt="Residential project preview placeholder"
+                  loading="lazy"
+                  onerror="
+                    useBlueprintPlaceholder(this, 'pictures/project3/1.png')
+                  "
+                />
+              </a>
+              <div class="p-5">
+                <div class="flex gap-2 mb-2">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] bg-concrete dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-300 px-2 py-0.5 rounded-[2px]"
+                  >
+                    Residential
+                  </span>
+                </div>
+                <a href="project3.html">
+                  <h3
+                    class="font-display font-bold text-base text-steel dark:text-white mb-2 group-hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    [Residential Project Title]
+                  </h3>
+                </a>
+                <a
+                  href="project3.html"
+                  class="font-mono text-xs uppercase tracking-[0.08em] font-medium text-accent dark:text-accent-light nav-link"
+                >
+                  View project &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- More Project Card 3 (Renovations) -->
+            <article
+              class="reveal d3 card-h group bg-white dark:bg-[#141C25] rounded-[2px] overflow-hidden border border-slate-300 dark:border-slate-700 hover:border-accent"
+            >
+              <a
+                href="project4.html"
+                class="block photo-frame w-full h-44 border-b border-slate-200 dark:border-slate-800"
+              >
+                <img
+                  src="pictures/project4/1.png"
+                  alt="Renovation project preview placeholder"
+                  loading="lazy"
+                  onerror="
+                    useBlueprintPlaceholder(this, 'pictures/project4/1.png')
+                  "
+                />
+              </a>
+              <div class="p-5">
+                <div class="flex gap-2 mb-2">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.08em] bg-concrete dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-steel dark:text-slate-300 px-2 py-0.5 rounded-[2px]"
+                  >
+                    Renovations
+                  </span>
+                </div>
+                <a href="project4.html">
+                  <h3
+                    class="font-display font-bold text-base text-steel dark:text-white mb-2 group-hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    [Renovation Project Title]
+                  </h3>
+                </a>
+                <a
+                  href="project4.html"
+                  class="font-mono text-xs uppercase tracking-[0.08em] font-medium text-accent dark:text-accent-light nav-link"
+                >
+                  View project &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="text-center mt-8 md:hidden">
+            <a
+              href="allprojects.html"
+              class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-accent dark:text-accent-light"
+            >
+              View all projects &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════ CALL TO ACTION ═════════════ -->
+      <section class="py-24">
+        <div class="max-w-6xl mx-auto px-6 reveal d1">
+          <div
+            class="cad-frame bg-steel-dark dark:bg-[#111922] border border-steel/80 dark:border-slate-700 rounded-[2px] p-10 md:p-14 text-center relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 pointer-events-none opacity-[0.07]"
+              style="
+                background-image:
+                  linear-gradient(to right, #94a3b8 1px, transparent 1px),
+                  linear-gradient(to bottom, #94a3b8 1px, transparent 1px);
+                background-size: 32px 32px;
+              "
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10">
+              <p
+                class="font-mono text-xs font-medium tracking-[0.2em] uppercase text-accent-light mb-3"
+              >
+                Ready to Discuss?
+              </p>
+              <h2
+                class="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight"
+              >
+                Have a Similar Project?
+              </h2>
+              <p
+                class="text-slate-300 max-w-md mx-auto mb-8 text-sm md:text-base"
+              >
+                Share the details of your upcoming bridge, residential build,
+                high-rise structure, or renovation to start a conversation.
+              </p>
+              <a
+                href="index.html#contact"
+                class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-mono text-xs uppercase tracking-[0.12em] font-semibold px-7 py-3.5 rounded-[2px] hover:bg-accent-light hover:text-steel-dark transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                Start a Conversation &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═════════════ FOOTER ═════════════ -->
+    <footer
+      class="relative z-10 border-t border-slate-300 dark:border-slate-800 bg-[#F4F5F7] dark:bg-[#0E141B]"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+          &copy; <span id="year"></span> Bee Neldi. All rights reserved.
+        </p>
+        <p
+          class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500"
+        >
+          Bridges &middot; Residential &middot; High-Rise &middot; Renovations
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const revealEls = document.querySelectorAll(".reveal");
+
+      const revealAllNow = () => {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      };
+
+      if (motionQuery.matches || !("IntersectionObserver" in window)) {
+        revealAllNow();
+      } else {
+        if (motionQuery.addEventListener) {
+          motionQuery.addEventListener("change", (ev) => {
+            if (ev.matches) revealAllNow();
+          });
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "0px 0px -12px 0px" },
+        );
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.98) {
+            el.classList.add("visible");
+          } else {
+            obs.observe(el);
+          }
+        });
+      }
+    </script>
+
+    <!-- DO NOT REMOVE: Lightbox modal controlled by script.js -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded image viewer"
+    >
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close image"
+      >
+        &times;
+      </button>
+
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <!-- DO NOT REMOVE: Connects .image-trigger buttons to #lightbox modal -->
+    <script src="script.js"></script>
+  </body>
+</html>
